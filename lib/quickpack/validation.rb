@@ -1,3 +1,5 @@
+require "active_model"
+require "yaml"
 require "quickpack/validation/version"
 
 # TODO: 固定loadではなく、auto_loadにしたい

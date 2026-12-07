@@ -6,9 +6,9 @@ class FileSizeLimitCheckValidator < ActiveModel::EachValidator
 
   def validate_each(record, attribute, value)
 
-    # limitsizeはString or Fixnum のどちらかの形式で指定できる為、後続処理用にString変数に再格納
+    # limitsizeはString or Integer のどちらかの形式で指定できる為、後続処理用にString変数に再格納
     limit_size = options[:limitsize] if options[:limitsize].class == String
-    limit_size = options[:limitsize].to_s if options[:limitsize].class == Fixnum
+    limit_size = options[:limitsize].to_s if options[:limitsize].is_a?(Integer)
 
     # 設定パラメータのチェック
     msg1 = "FileSizeLimitCheckValidatorのパラメータにlimitsize属性(必須)を指定して下さい。"
